@@ -1,0 +1,29 @@
+{
+  "displayName": "Ghani",
+  "theme": "soft-daylight",
+  "glass": { "blur": 16, "opacity": 0.72, "radius": 20 },
+  "wallpaper": { "filename": null, "dim": 0.15 },
+  "font": "editorial-serif",
+  "clockStyle": "slot-roll",
+  "showSeconds": false,
+  "showLyricsPanel": false,
+  "hiddenWidgets": [],
+  "hubTabs": ["inbox", "focus", "system"],
+  "googleClientId": "",
+  "outlookClientId": "",
+  "wallpaperHookEnabled": false,
+  "layout": {
+    "columns": [
+      ["clock", "now-playing", "notes"],
+      ["schedule"],
+      ["todo"],
+      ["calendar", "hub"]
+    ]
+  },
+  "shortcuts": [
+    { "id": "1", "label": "File Explorer", "icon": "explorer", "target": "home" },
+    { "id": "2", "label": "Terminal", "icon": "terminal", "target": "terminal" },
+    { "id": "3", "label": "VS Code", "icon": "vscode", "target": "code" },
+    { "id": "4", "label": "Browser", "icon": "browser", "target": "https://developer.mozilla.org" }
+  ]
+}

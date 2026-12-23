@@ -1,0 +1,171 @@
+/* 6 Final Editorial Themes (DESIGN.md) */
+
+:root,
+[data-theme="soft-daylight"] {
+  color-scheme: light;
+  --canvas-bg: radial-gradient(120% 90% at 12% 8%, #f8f5ef 0%, #efece6 48%, #e3dcd0 100%);
+  --canvas-grain: rgba(30, 29, 26, 0.028);
+  --surface-rgb: 255, 253, 249;
+  --surface-elevated-rgb: 255, 254, 251;
+  --surface-subtle: rgba(30, 29, 26, 0.045);
+  --surface-hover: rgba(30, 29, 26, 0.075);
+  --ink: #1e1d1a;
+  --ink-secondary: #49453e;
+  --ink-muted: #6d6860;
+  --accent: #b45e38;
+  --accent-soft: rgba(180, 94, 56, 0.13);
+  --accent-ink: #fffdf9;
+  --border: rgba(30, 29, 26, 0.11);
+  --border-strong: rgba(30, 29, 26, 0.22);
+  --rule-line: rgba(30, 29, 26, 0.08);
+  --shadow-card: 0 1px 2px rgba(30, 29, 26, 0.04), 0 8px 24px -16px rgba(30, 29, 26, 0.14);
+  --dot-plan: #b45e38;
+  --dot-task: #3d6e52;
+  --dot-focus: #5a6d8c;
+}
+
+[data-theme="charcoal"] {
+  color-scheme: dark;
+  --canvas-bg: radial-gradient(115% 85% at 82% 10%, #20242c 0%, #14161a 54%, #0f1013 100%);
+  --canvas-grain: rgba(255, 255, 255, 0.025);
+  --surface-rgb: 27, 30, 36;
+  --surface-elevated-rgb: 34, 38, 46;
+  --surface-subtle: rgba(255, 255, 255, 0.055);
+  --surface-hover: rgba(255, 255, 255, 0.09);
+  --ink: #f1f0ec;
+  --ink-secondary: #c9ccd2;
+  --ink-muted: #8f95a0;
+  --accent: #8ca7c9;
+  --accent-soft: rgba(140, 167, 201, 0.16);
+  --accent-ink: #0f1115;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --rule-line: rgba(255, 255, 255, 0.07);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+  --dot-plan: #8ca7c9;
+  --dot-task: #87b59a;
+  --dot-focus: #d1a774;
+}
+
+[data-theme="floating-glass"] {
+  color-scheme: light;
+  /* Achromatic Apple Clear Glass: zero forced blue tint, wallpaper supplies all color */
+  --canvas-bg: radial-gradient(110% 85% at 18% 12%, #efede8 0%, rgba(239, 237, 232, 0) 60%),
+    radial-gradient(95% 80% at 84% 88%, #d4d0c8 0%, rgba(212, 208, 200, 0) 58%),
+    linear-gradient(145deg, #e5e2dc 0%, #dcd9d2 52%, #d1cec7 100%);
+  --canvas-grain: transparent;
+  --surface-rgb: 255, 255, 255;
+  --surface-elevated-rgb: 255, 255, 255;
+  --surface-subtle: rgba(255, 255, 255, 0.38);
+  --surface-hover: rgba(255, 255, 255, 0.58);
+  --ink: #0f0f12;
+  --ink-secondary: #222226;
+  --ink-muted: #45454a;
+  --accent: #18181b;
+  --accent-soft: rgba(24, 24, 27, 0.12);
+  --accent-ink: #ffffff;
+  --border: rgba(255, 255, 255, 0.68);
+  --border-strong: rgba(255, 255, 255, 0.88);
+  --rule-line: rgba(15, 15, 18, 0.11);
+  --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.26),
+    0 2px 6px rgba(0, 0, 0, 0.07),
+    0 1px 0.5px rgba(255, 255, 255, 0.88) inset,
+    0 -1px 0 rgba(255, 255, 255, 0.26) inset;
+  --dot-plan: #1d1d1f;
+  --dot-task: #545458;
+  --dot-focus: #86868b;
+}
+
+/* Native Tauri transparent window: let desktop or synced wallpaper shine directly through */
+[data-runtime="tauri"][data-theme="floating-glass"] {
+  --canvas-bg: transparent;
+}
+
+[data-theme="nordic-mist"] {
+  color-scheme: light;
+  --canvas-bg: radial-gradient(120% 95% at 85% 12%, #ebf1f6 0%, #dce6ee 50%, #c9d7e3 100%);
+  --canvas-grain: rgba(24, 39, 52, 0.026);
+  --surface-rgb: 247, 251, 254;
+  --surface-elevated-rgb: 251, 253, 255;
+  --surface-subtle: rgba(24, 39, 52, 0.05);
+  --surface-hover: rgba(24, 39, 52, 0.085);
+  --ink: #182734;
+  --ink-secondary: #394f62;
+  --ink-muted: #586e82;
+  --accent: #356a8e;
+  --accent-soft: rgba(53, 106, 142, 0.13);
+  --accent-ink: #f7fbfe;
+  --border: rgba(24, 39, 52, 0.12);
+  --border-strong: rgba(24, 39, 52, 0.24);
+  --rule-line: rgba(24, 39, 52, 0.08);
+  --shadow-card: 0 1px 2px rgba(24, 39, 52, 0.04), 0 8px 24px -16px rgba(24, 39, 52, 0.16);
+  --dot-plan: #356a8e;
+  --dot-task: #3f7c6b;
+  --dot-focus: #80668a;
+}
+
+[data-theme="swiss-eink"] {
+  color-scheme: light;
+  --canvas-bg: linear-gradient(180deg, #f6f6f3 0%, #eeeeeb 100%);
+  --canvas-grain: rgba(17, 17, 17, 0.032);
+  --surface-rgb: 253, 253, 251;
+  --surface-elevated-rgb: 255, 255, 255;
+  --surface-subtle: rgba(17, 17, 17, 0.045);
+  --surface-hover: rgba(17, 17, 17, 0.08);
+  --ink: #111111;
+  --ink-secondary: #333333;
+  --ink-muted: #5a5a5a;
+  --accent: #c93a2b;
+  --accent-soft: rgba(201, 58, 43, 0.11);
+  --accent-ink: #ffffff;
+  --border: rgba(17, 17, 17, 0.18);
+  --border-strong: rgba(17, 17, 17, 0.42);
+  --rule-line: rgba(17, 17, 17, 0.11);
+  --shadow-card: 0 1px 0 rgba(17, 17, 17, 0.06);
+  --dot-plan: #c93a2b;
+  --dot-task: #111111;
+  --dot-focus: #6e6e6e;
+}
+
+[data-theme="matcha-paper"] {
+  color-scheme: light;
+  --canvas-bg: radial-gradient(125% 95% at 15% 10%, #edf2e8 0%, #e1e9da 52%, #d1dec7 100%);
+  --canvas-grain: rgba(29, 43, 33, 0.028);
+  --surface-rgb: 247, 251, 244;
+  --surface-elevated-rgb: 251, 253, 249;
+  --surface-subtle: rgba(29, 43, 33, 0.05);
+  --surface-hover: rgba(29, 43, 33, 0.085);
+  --ink: #1d2b21;
+  --ink-secondary: #3b4d40;
+  --ink-muted: #5b6d5f;
+  --accent: #4a7850;
+  --accent-soft: rgba(74, 120, 80, 0.14);
+  --accent-ink: #f7fbf4;
+  --border: rgba(29, 43, 33, 0.12);
+  --border-strong: rgba(29, 43, 33, 0.25);
+  --rule-line: rgba(29, 43, 33, 0.085);
+  --shadow-card: 0 1px 2px rgba(29, 43, 33, 0.04), 0 8px 24px -16px rgba(29, 43, 33, 0.15);
+  --dot-plan: #4a7850;
+  --dot-task: #9a6c3c;
+  --dot-focus: #4a6f78;
+}
+
+/* Font Pairings */
+:root,
+[data-font="editorial-serif"] {
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="clean-sans"] {
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+[data-font="monospace"] {
+  --font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-body: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
