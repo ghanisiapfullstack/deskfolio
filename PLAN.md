@@ -1,7 +1,7 @@
-# PLAN.md — Desktop Wallpaper Dashboard (Orchestrator Relay)
+# PLAN.md - Desktop Wallpaper Dashboard (Orchestrator Relay)
 
-**Active Phase:** COMPLETE — All 6 Vertical Slices Delivered, Audited & Packaged (`.exe` + `.msi`)
-**Scope Guard:** Production-ready v0.1.0 release verified across static audit, unit tests, and native Windows installer build.
+**Active Phase:** COMPLETE - Track A (Desktop App v0.1.0) & Track B (Playful Editorial Atelier Website Live on Vercel)
+**Scope Guard:** Desktop app packaged (`.exe` + `.msi`) and companion website + OAuth portal + legal pages deployed live to production.
 
 ## Phase 0 — Environment & Docs Hygiene
 - [x] Organize docs into `GEMINI.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/schema.sql`, `docs/default-settings.json`
@@ -156,3 +156,12 @@
 - [x] **Live Weather & AQI (`commands/weather.rs`, `settings.rs`, `ipc.ts`, `ThemeStudio.tsx`, `TopBar.tsx`, `App.tsx`):** Replaced last remaining mock data with real Rust-side Open-Meteo Geocoding + Forecast + US AQI client (6s timeout, 64 KB cap, 30-min cache, configurable `Weather City` in Theme Studio, 30-min silent refresh respecting Smart Auto-Pause).
 - [x] **Backlog:** Microsoft Outlook OAuth Client ID deferred to backlog (code 100% ready whenever Azure directory is added).
 - [x] **Track B Research & 3 Visual Landing Page Concepts:** Distilled Behance / Dribbble / 21st.dev references (*Craft*, *Things 3*, *Oyenza*, *macOS Clear Glass*, *Linear*) under `frontend-ui` Hallmark/Emil/Impeccable rules into interactive 3-option HTML showcase (`landing_page_concepts.html`).
+
+## Slice 6.9 - Playful Editorial Atelier Website & Live Vercel Production Deployment
+- [x] **Standalone Web App (`web/`):** Built Vite + React 19 + TypeScript + Tailwind v4 companion website following `frontend-ui` (Hallmark Floor + Emil Kowalski motion + Impeccable distill):
+  - [x] `/` Home: Playful Editorial Atelier hero (hand-drawn underline, sticky note, live `[` `]` keycaps) + interactive 6-theme 4-column desktop playground (live To-Do checkboxes, `+ Deep Work 1h`, playable synced lyrics, Unread/All Inbox) + asymmetric 12-col Feature Atelier (Smart Auto-Pause simulator, tap-to-seek lyrics, local security specs, linked calendar dates) + 3-OS Download Hub
+  - [x] `/portal`: Oyenza-inspired Connected Apps & Desktop Pairing portal (`DESKTOP-907C5NQ`, Google Calendar & Gmail read-only scope toggles, local keyring security summary)
+  - [x] `/privacy` & `/terms`: Google OAuth Limited Use compliant Privacy Policy & Terms of Service
+- [x] **Verification & Audit (`web/`):** `pnpm typecheck` (0 errors), `pnpm build` (0 errors), static craft audit (0 em dashes, 0 `transition-all`, 0 purple AI gradients), 0 secrets in Git
+- [x] **Live Production Deployment (Vercel):** Deployed to `https://deskfolio-hazel.vercel.app` (`prj_JbJoKCwMeE6tY8MvqfSdeUh2oLUS`, `dpl_DbvdgHhhqaiGiXS993bhFtbeQDhC`, public access enabled, all 4 SPA routes verified HTTP 200)
+- [ ] **GitHub Remote Push (1-step user repo creation):** Local Git repository on `main` ready with `origin` set to `https://github.com/ghanisiapfullstack/deskfolio.git` (pending empty repo creation on GitHub since `gh` CLI is not installed)
