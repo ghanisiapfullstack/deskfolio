@@ -1,5 +1,6 @@
 import type { MouseEvent } from "react";
 import { Download } from "lucide-react";
+import { WIN_EXE_DOWNLOAD_URL } from "../data/themes";
 
 export type AppRoute = "/" | "/portal" | "/privacy" | "/terms";
 
@@ -48,18 +49,28 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
   };
 
   const handleDownloadClick = () => {
+    const notifyDownload = () => {
+      window.dispatchEvent(
+        new CustomEvent("deskfolio:download-started", {
+          detail: { file: "Deskfolio-0.1.0-x64-setup.exe" },
+        })
+      );
+    };
+
     if (route !== "/") {
       onNavigate("/");
       window.requestAnimationFrame(() => {
         window.setTimeout(() => {
+          notifyDownload();
           document
             .getElementById("download")
             ?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 60);
+        }, 80);
       });
       return;
     }
 
+    notifyDownload();
     document
       .getElementById("download")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -106,14 +117,15 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
             })}
           </div>
 
-          <button
-            type="button"
+          <a
+            href={WIN_EXE_DOWNLOAD_URL}
+            download="Deskfolio-0.1.0-x64-setup.exe"
             onClick={handleDownloadClick}
             className="tactile-btn inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 sm:px-4 rounded-full bg-[var(--ink)] text-[var(--accent-ink)] hover:bg-[var(--accent)] text-[13px] font-medium cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Download .exe</span>
-          </button>
+          </a>
         </div>
 
         <div className="flex sm:hidden items-center justify-between gap-1 mt-2 pt-2 border-t border-[var(--rule)]">

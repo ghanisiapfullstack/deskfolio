@@ -14,7 +14,11 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { DEMO_THEMES, type DemoThemeSpec } from "../data/themes";
+import {
+  DEMO_THEMES,
+  WIN_EXE_DOWNLOAD_URL,
+  type DemoThemeSpec,
+} from "../data/themes";
 
 export type WebRoute = "/" | "/portal" | "/privacy" | "/terms";
 
@@ -333,7 +337,18 @@ export function HeroPlayground({ onNavigate }: HeroPlaygroundProps) {
           {/* Primary & Secondary CTAs */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="#download"
+              href={WIN_EXE_DOWNLOAD_URL}
+              download="Deskfolio-0.1.0-x64-setup.exe"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("deskfolio:download-started", {
+                    detail: { file: "Deskfolio-0.1.0-x64-setup.exe" },
+                  })
+                );
+                document
+                  .getElementById("download")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
               className="tactile-btn inline-flex h-11 items-center gap-2.5 rounded-full bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--accent-ink)] shadow-sm hover:opacity-95"
             >
               <Download className="h-4 w-4" aria-hidden="true" />

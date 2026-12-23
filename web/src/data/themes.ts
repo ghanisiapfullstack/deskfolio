@@ -139,3 +139,7 @@ export const DEMO_THEMES: DemoThemeSpec[] = [
 export const REPO_URL = "https://github.com/ghanisiapfullstack/deskfolio";
 export const RELEASES_URL =
   "https://github.com/ghanisiapfullstack/deskfolio/releases";
+export const WIN_EXE_DOWNLOAD_URL =
+  "https://github.com/ghanisiapfullstack/deskfolio/releases/latest/download/Deskfolio-0.1.0-x64-setup.exe";
+export const WIN_MSI_DOWNLOAD_URL =
+  "https://github.com/ghanisiapfullstack/deskfolio/releases/latest/download/Deskfolio-0.1.0-x64.msi";
