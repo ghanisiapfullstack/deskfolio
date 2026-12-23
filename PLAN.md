@@ -164,4 +164,4 @@
   - [x] `/privacy` & `/terms`: Google OAuth Limited Use compliant Privacy Policy & Terms of Service
 - [x] **Verification & Audit (`web/`):** `pnpm typecheck` (0 errors), `pnpm build` (0 errors), static craft audit (0 em dashes, 0 `transition-all`, 0 purple AI gradients), 0 secrets in Git
 - [x] **Live Production Deployment (Vercel):** Deployed to `https://deskfolio-hazel.vercel.app` (`prj_JbJoKCwMeE6tY8MvqfSdeUh2oLUS`, `dpl_DbvdgHhhqaiGiXS993bhFtbeQDhC`, public access enabled, all 4 SPA routes verified HTTP 200)
-- [ ] **GitHub Remote Push (1-step user repo creation):** Local Git repository on `main` ready with `origin` set to `https://github.com/ghanisiapfullstack/deskfolio.git` (pending empty repo creation on GitHub since `gh` CLI is not installed)
+- [x] **GitHub Repository Published:** Pushed full codebase (desktop app + `web/` portal, 0 secrets) to `https://github.com/ghanisiapfullstack/deskfolio` on branch `main`; Vercel project `deskfolio` configured with `rootDirectory: "web"` for Git auto-deploy.
