@@ -7,6 +7,7 @@ import {
   Laptop,
   Monitor,
   ShieldCheck,
+  Tablet,
   Terminal,
   X,
 } from "lucide-react";
@@ -16,6 +17,11 @@ import {
   WIN_EXE_DOWNLOAD_URL,
   WIN_MSI_DOWNLOAD_URL,
 } from "../data/themes";
+import type { AppRoute } from "./Navbar";
+
+export interface DownloadSectionProps {
+  onNavigate?: (route: AppRoute) => void;
+}
 
 const BUILD_SPECS = [
   { label: "Release", value: "v0.1.0" },
@@ -24,7 +30,7 @@ const BUILD_SPECS = [
   { label: "Runtime", value: "Zero Electron bloat" },
 ];
 
-export function DownloadSection() {
+export function DownloadSection({ onNavigate }: DownloadSectionProps) {
   const [downloadedFile, setDownloadedFile] = useState<string | null>(null);
 
   useEffect(() => {
@@ -223,6 +229,52 @@ export function DownloadSection() {
                   .
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Android Tablet / iPad Installable Web App Card */}
+          <div className="mt-4 rounded-[20px] border border-[var(--border)] bg-[var(--paper-surface)] p-5">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-start gap-3.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--paper-subtle)] text-[var(--sage)]">
+                  <Tablet className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base font-semibold tracking-tight text-[var(--ink)]">
+                      Android Tablet &amp; iPad
+                    </h3>
+                    <span className="font-mono-tabular rounded-full border border-[var(--border-strong)] bg-[var(--paper-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
+                      Installable Web App (PWA)
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                    No APK or Play Protect warnings. Open in Chrome or Safari,
+                    tap Add to Home Screen for fullscreen mode, and turn on Keep
+                    Awake for desk stands.
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href="/app"
+                onClick={(e) => {
+                  if (
+                    onNavigate &&
+                    !e.metaKey &&
+                    !e.ctrlKey &&
+                    !e.shiftKey &&
+                    !e.altKey
+                  ) {
+                    e.preventDefault();
+                    onNavigate("/app");
+                  }
+                }}
+                className="tactile-btn inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--ink)] px-5 text-sm font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent)]"
+              >
+                <span>Launch Tablet App</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
 

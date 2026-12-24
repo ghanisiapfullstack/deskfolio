@@ -2,7 +2,7 @@ import type { MouseEvent } from "react";
 import { Download } from "lucide-react";
 import { WIN_EXE_DOWNLOAD_URL } from "../data/themes";
 
-export type AppRoute = "/" | "/portal" | "/privacy" | "/terms";
+export type AppRoute = "/" | "/app" | "/portal" | "/privacy" | "/terms";
 
 export interface NavbarProps {
   route: AppRoute;
@@ -16,6 +16,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Overview", route: "/" },
+  { label: "Tablet App", route: "/app" },
   { label: "Connected Apps", route: "/portal" },
   { label: "Privacy", route: "/privacy" },
 ];

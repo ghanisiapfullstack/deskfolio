@@ -5,10 +5,12 @@ import { HeroPlayground } from "./components/HeroPlayground";
 import { LegalView } from "./components/LegalView";
 import { DeskfolioMark, Navbar, type AppRoute } from "./components/Navbar";
 import { PortalView } from "./components/PortalView";
+import { TabletAppView } from "./components/TabletAppView";
 import { REPO_URL } from "./data/themes";
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
   "/": "Deskfolio · Calm Editorial Desktop Wallpaper & Companion Portal",
+  "/app": "Deskfolio Tablet · Live Dashboard",
   "/portal": "Connected Apps · Deskfolio",
   "/privacy": "Privacy Policy · Deskfolio",
   "/terms": "Terms of Service · Deskfolio",
@@ -18,6 +20,7 @@ function parseRoute(pathname: string): AppRoute {
   const normalized =
     pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   if (
+    normalized === "/app" ||
     normalized === "/portal" ||
     normalized === "/privacy" ||
     normalized === "/terms"
@@ -63,6 +66,10 @@ export function App() {
     navigate(target);
   };
 
+  if (route === "/app") {
+    return <TabletAppView onNavigate={navigate} />;
+  }
+
   return (
     <div className="min-h-screen flex flex-col paper-grain text-[var(--ink)]">
       <Navbar route={route} onNavigate={navigate} />
@@ -72,7 +79,7 @@ export function App() {
           <>
             <HeroPlayground onNavigate={navigate} />
             <FeatureAtelier />
-            <DownloadSection />
+            <DownloadSection onNavigate={navigate} />
           </>
         )}
         {route === "/portal" && <PortalView onNavigate={navigate} />}
